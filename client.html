@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>LosPollosHermanos — Житель</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Житель</h1>
+  <p>Сообщить о проблеме</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>➕ Новая заявка</h2>
+
+    <label>Тип проблемы</label>
+    <select id="type">
+      <option>Яма на дороге</option>
+      <option>Сломанный светофор</option>
+      <option>Открытый люк</option>
+      <option>Мусор</option>
+      <option>Другое</option>
+    </select>
+
+    <label>Адрес / место</label>
+    <textarea id="location" placeholder="Например: ул. Абая, дом 25"></textarea>
+
+    <label>Фото</label>
+    <input type="file">
+
+    <button onclick="submitReport()">Отправить</button>
+  </div>
+
+  <div class="card">
+    <h2>📄 Мои заявки (демо)</h2>
+    <p>Яма на дороге — На модерации</p>
+  </div>
+
+</div>
+
+<script>
+  function submitReport() {
+    const location = document.getElementById("location").value;
+    if (!location) {
+      alert("Введите адрес");
+      return;
+    }
+    alert("Заявка отправлена (демо)");
+    document.getElementById("location").value = "";
+  }
+</script>
+
+</body>
+</html>

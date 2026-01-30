@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>LosPollosHermanos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>LosPollosHermanos</h1>
+  <p>Сообщай о проблемах — зарабатывай на их решении</p>
+</header>
+
+<div class="container">
+
+  <div id="roleScreen" class="card">
+    <h2>Кто вы?</h2>
+
+    <div class="choice-grid">
+      <div class="role">
+        <h3>  Житель</h3>
+        <p>Вы фотографируете проблемы в городе:</p>
+        <ul>
+          <li>ямы</li>
+          <li>сломанные светофоры</li>
+          <li>люки</li>
+          <li>мусор</li>
+        </ul>
+        <button onclick="selectRole('client')">Я житель</button>
+      </div>
+
+      <div class="role">
+        <h3>  Рабочий</h3>
+        <p>Вы берёте задания и исправляете проблемы:</p>
+        <ul>
+          <li>заделка ям</li>
+          <li>уборка</li>
+          <li>мелкий ремонт</li>
+        </ul>
+        <button onclick="selectRole('worker')">Я рабочий</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="authScreen" class="card hidden">
+    <h2>Вход / Регистрация</h2>
+    <input id="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Пароль">
+    <button onclick="login()">Войти</button>
+  </div>
+
+</div>
+
+<script>
+  let selectedRole = null;
+
+  function selectRole(role) {
+    selectedRole = role;
+    document.getElementById("roleScreen").classList.add("hidden");
+    document.getElementById("authScreen").classList.remove("hidden");
+  }
+
+  function login() {
+    // демо-переход
+    if (selectedRole === "client") {
+      window.location.href = "client.html";
+    } else if (selectedRole === "worker") {
+      window.location.href = "worker.html";
+    }
+  }
+</script>
+
+</body>
+</html>
